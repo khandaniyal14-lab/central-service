@@ -1,0 +1,19 @@
+Day 4 — activate + payment → lifetime
+
+1) Submit payment:
+   POST /payment/submit
+   { "client_id": 1, "transaction_id": "TXN-123" }
+
+2) Admin approve (grants lifetime plan, keeps machine if known):
+   POST /payment/approve
+   { "request_id": 1, "plan": "lifetime" }
+
+3) App activate (bind to PC; needs X-Api-Key):
+   POST /license/activate
+   Header: X-Api-Key: <Hireline key>
+   { "client_id": 1, "machine_id": "pc-abc" }
+
+4) Check:
+   POST /license/check
+   { "machine_id": "pc-abc", "client_id": 1 }
+   → allowed=true, plan=lifetime, expires ~2099

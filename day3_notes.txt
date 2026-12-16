@@ -1,0 +1,32 @@
+Day 3 — register-trial + check (multi-app)
+
+Header required:
+  X-Api-Key: <project api key from /project/list or /health>
+
+Register trial (once per project + machine):
+  POST http://localhost:7000/license/register-trial
+  {
+    "machine_id": "pc-abc-123",
+    "client_name": "Office A"   // optional
+  }
+
+Check license:
+  POST http://localhost:7000/license/check
+  {
+    "machine_id": "pc-abc-123",
+    "client_id": 12            // optional
+  }
+
+Response shape:
+  {
+    "allowed": true,
+    "plan": "trial",
+    "expires_at": "YYYY-MM-DD HH:MM:SS",
+    "days_left": 30,
+    "client_id": 12,
+    "project_id": 1,
+    "machine_id": "pc-abc-123",
+    "reason": "trial_created" | "existing_license" | "expired" | "no_license"
+  }
+
+Same machine calling register-trial again does NOT reset the 30 days.

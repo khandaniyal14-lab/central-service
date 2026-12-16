@@ -1,0 +1,39 @@
+Day 1 — Central prep (local)
+
+Central URL (local):
+  http://localhost:7000
+
+Health / seed check:
+  GET http://localhost:7000/health
+
+Useful lists:
+  GET http://localhost:7000/project/list
+  GET http://localhost:7000/plan/list
+
+Admin login (existing):
+  POST http://localhost:7000/user/login
+  body: {"username":"Rehmat114","password":"pakistanpro"}
+
+On startup Central seeds:
+  - Project: Hireline (+ api_key)
+  - Plans: trial, lifetime
+  Features: dashboard,jobs,scoring,email,upload
+
+Run Central (from central-service-main):
+  python -m venv .venv
+  .\.venv\Scripts\activate
+  pip install -r requirements.txt
+  uvicorn app.main:app --reload --host 0.0.0.0 --port 7000
+
+Copy Hireline api_key from /health or /project/list into:
+  HR_Agent/backend/.env  ->  HIRELINE_API_KEY=...
+  CENTRAL_URL=http://localhost:7000
+
+Local Postgres (Docker hr_postgres):
+  Database: central_db
+  DB_URL=postgresql+psycopg2://postgres:root@localhost:5432/central_db
+  Create once: docker exec hr_postgres psql -U postgres -c "CREATE DATABASE central_db;"
+
+When pushing online, point DB_URL at the hosted Postgres and re-run so seed
+creates the same Hireline project/plans there.
+

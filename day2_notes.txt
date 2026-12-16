@@ -1,0 +1,25 @@
+Day 2 — multi-app DB fields
+
+Added on licenses + subscriptions:
+  - project_id  (which app: Hireline, etc.)
+  - machine_id  (customer PC id; used Day 3+)
+
+Admin create still works without them (optional fields).
+
+License create example:
+  POST /license/create
+  {
+    "client_id": 1,
+    "plan": "trial",
+    "features": "dashboard,jobs,scoring,email,upload",
+    "expires_at": "01/14/2027",
+    "project_id": 1,
+    "machine_id": "test-pc-001"
+  }
+
+List:
+  GET /license/list
+  GET /subscription/list
+
+Health shows day2 column flags:
+  GET /health

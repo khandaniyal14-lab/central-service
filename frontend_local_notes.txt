@@ -1,0 +1,25 @@
+Central frontend (local admin UI)
+
+1) API must be running:
+   http://localhost:7000/health
+
+2) Frontend .env:
+   VITE_API_BASE_URL=http://localhost:7000
+
+3) Start UI:
+   cd central-service-main\frontend
+   npm install
+   npm run dev
+
+4) Open:
+   http://localhost:4173
+
+Login:
+   username: Rehmat114
+   password: pakistanpro
+
+Use UI for:
+   - Payment Submit  (/payment-submit)
+   - Payment Approve (/payment-approve)  ← grants lifetime
+   - License create/generate
+   - Clients / plans / projects / dashboard
